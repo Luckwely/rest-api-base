@@ -4,11 +4,15 @@
 
 return [
     '_preview_error' => [['code', '_format'], ['_controller' => 'error_controller::preview', '_format' => 'html'], ['code' => '\\d+'], [['variable', '.', '[^/]++', '_format', true], ['variable', '/', '\\d+', 'code', true], ['text', '/_error']], [], [], []],
+    'category.create' => [[], ['_format' => 'json', '_controller' => 'App\\Controller\\Api\\Categories\\CreateCategoryController'], [], [['text', '/api/categories']], [], [], []],
     'home' => [[], ['_controller' => 'App\\Controller\\Api\\HomeController::index'], [], [['text', '/api']], [], [], []],
     'posts.create' => [[], ['_format' => 'json', '_controller' => 'App\\Controller\\Api\\Posts\\CreatePostController'], [], [['text', '/api/posts']], [], [], []],
     'posts.delete' => [['id'], ['_controller' => 'App\\Controller\\Api\\Posts\\DeletePostController'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/api/posts']], [], [], []],
     'posts.index' => [[], ['_controller' => 'App\\Controller\\Api\\Posts\\ListPostController'], [], [['text', '/api/posts']], [], [], []],
+    'posts.show' => [['id'], ['_controller' => 'App\\Controller\\Api\\Posts\\ShowPostController'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/api/posts']], [], [], []],
     'posts.update' => [['id'], ['_controller' => 'App\\Controller\\Api\\Posts\\UpdatePostController'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/api/posts']], [], [], []],
+    'App\\Controller\\Api\\Categories\\CreateCategoryController::__invoke' => [[], ['_format' => 'json', '_controller' => 'App\\Controller\\Api\\Categories\\CreateCategoryController'], [], [['text', '/api/categories']], [], [], []],
+    'App\\Controller\\Api\\Categories\\CreateCategoryController' => [[], ['_format' => 'json', '_controller' => 'App\\Controller\\Api\\Categories\\CreateCategoryController'], [], [['text', '/api/categories']], [], [], []],
     'App\\Controller\\Api\\HomeController::index' => [[], ['_controller' => 'App\\Controller\\Api\\HomeController::index'], [], [['text', '/api']], [], [], []],
     'App\\Controller\\Api\\Posts\\CreatePostController::__invoke' => [[], ['_format' => 'json', '_controller' => 'App\\Controller\\Api\\Posts\\CreatePostController'], [], [['text', '/api/posts']], [], [], []],
     'App\\Controller\\Api\\Posts\\CreatePostController' => [[], ['_format' => 'json', '_controller' => 'App\\Controller\\Api\\Posts\\CreatePostController'], [], [['text', '/api/posts']], [], [], []],
@@ -16,6 +20,8 @@ return [
     'App\\Controller\\Api\\Posts\\DeletePostController' => [['id'], ['_controller' => 'App\\Controller\\Api\\Posts\\DeletePostController'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/api/posts']], [], [], []],
     'App\\Controller\\Api\\Posts\\ListPostController::__invoke' => [[], ['_controller' => 'App\\Controller\\Api\\Posts\\ListPostController'], [], [['text', '/api/posts']], [], [], []],
     'App\\Controller\\Api\\Posts\\ListPostController' => [[], ['_controller' => 'App\\Controller\\Api\\Posts\\ListPostController'], [], [['text', '/api/posts']], [], [], []],
+    'App\\Controller\\Api\\Posts\\ShowPostController::__invoke' => [['id'], ['_controller' => 'App\\Controller\\Api\\Posts\\ShowPostController'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/api/posts']], [], [], []],
+    'App\\Controller\\Api\\Posts\\ShowPostController' => [['id'], ['_controller' => 'App\\Controller\\Api\\Posts\\ShowPostController'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/api/posts']], [], [], []],
     'App\\Controller\\Api\\Posts\\UpdatePostController::__invoke' => [['id'], ['_controller' => 'App\\Controller\\Api\\Posts\\UpdatePostController'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/api/posts']], [], [], []],
     'App\\Controller\\Api\\Posts\\UpdatePostController' => [['id'], ['_controller' => 'App\\Controller\\Api\\Posts\\UpdatePostController'], [], [['variable', '/', '[^/]++', 'id', true], ['text', '/api/posts']], [], [], []],
 ];

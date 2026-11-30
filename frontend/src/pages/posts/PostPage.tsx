@@ -8,9 +8,6 @@ import Modal from "../../components/modal";
 import PostUpdate from "../../components/posts/postUpdate";
 import PostCreate from "../../components/posts/postCreate";
 import { getAllPostApi } from "../../lib/services/posts/getAllPostApi";
-import RemoveLoader from "../../components/ui/remove-loader";
-
-
 
 
 export default function PostPage() {
@@ -33,6 +30,7 @@ export default function PostPage() {
     }, []);
 
     const [isOpenModal, setIsOpenModal] = useState<boolean>(false);
+
     const openModal = () => {
         setSelectedPost(null);
         setIsOpenModal((old: boolean) => !old)
@@ -54,7 +52,7 @@ export default function PostPage() {
                 : (
                     <ul className="space-y-4 grid grid-cols-3 gap-2">
                         {postList.map((post: Post) => (
-                            <PostItem key={post.id} post={post} setPostList={setPostList} />
+                            <PostItem key={post.id} post={post} setPostList={setPostList} openEdit={openEdit} />
                         ))}
                     </ul>
                 )}
@@ -64,8 +62,6 @@ export default function PostPage() {
                 <Modal size="full" onClose={() => { setIsOpenModal(false); setSelectedPost(null); }}>
                     {selectedPost ? (
                         <PostUpdate post={selectedPost} setPostList={setPostList} setIsLoading={setIsLoading} setIsOpenModal={setIsOpenModal} />
-
-
                     ) : (
 
                         <PostCreate setPostList={setPostList} setIsLoading={setIsLoading} setIsOpenModal={setIsOpenModal} />

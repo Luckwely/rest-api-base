@@ -8,6 +8,7 @@
 return [
     false, // $matchHost
     [ // $staticRoutes
+        '/api/categories' => [[['_route' => 'category.create', '_format' => 'json', '_controller' => 'App\\Controller\\Api\\Categories\\CreateCategoryController'], null, ['POST' => 0], null, false, false, null]],
         '/api' => [[['_route' => 'home', '_controller' => 'App\\Controller\\Api\\HomeController::index'], null, ['GET' => 0], null, false, false, null]],
         '/api/posts' => [
             [['_route' => 'posts.create', '_format' => 'json', '_controller' => 'App\\Controller\\Api\\Posts\\CreatePostController'], null, ['POST' => 0], null, false, false, null],

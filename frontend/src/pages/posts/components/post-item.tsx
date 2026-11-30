@@ -11,14 +11,15 @@ import { NavLink } from "react-router";
 
 interface PostItemProps {
     post: Post;
+    openEdit: (post: Post) => void
     setPostList: Dispatch<SetStateAction<Post[]>>
 }
 
-export default function PostItem({ post, setPostList }: PostItemProps) {
+export default function PostItem({ post, setPostList, openEdit }: PostItemProps) {
     const [isDelete, setIsDelete] = useState<boolean>(false);
     const handleDeletePost = async (id: number) => {
         try {
-            const res = await deletePostApi(id);
+            await deletePostApi(id);
             const { posts } = await getAllPostApi();
             setPostList(posts);
         } catch (error) {
@@ -28,11 +29,12 @@ export default function PostItem({ post, setPostList }: PostItemProps) {
             setIsDelete(false);
         }
     }
+
     return (
         <li key={post.id}>
             <div className="flex justify-end gap-2 items-center">
                 <button disabled={isDelete} onClick={() => handleDeletePost(post.id)}>{isDelete ? <RemoveLoader /> : <FaTrash />}</button>
-                <button><FaEdit /></button>
+                <button onClick={() => openEdit(post)}><FaEdit /></button>
             </div>
             <time dateTime={post.createdAt}>
                 Publie le {formatDate(post.createdAt)}

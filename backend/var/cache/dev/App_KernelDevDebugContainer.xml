@@ -203,6 +203,14 @@
       <tag name="controller.service_arguments"/>
       <tag name="routing.route_loader"/>
     </service>
+    <service id="App\Controller\Api\Categories\CreateCategoryController" class="App\Controller\Api\Categories\CreateCategoryController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="routing.controller"/>
+      <tag name="container.service_subscriber"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.TJNRSaV.App\Controller\Api\Categories\CreateCategoryController"/>
+      </call>
+    </service>
     <service id="App\Controller\Api\Data" class="App\Controller\Api\Data" autowire="true" autoconfigure="true">
       <tag name="container.error" message="Cannot autowire service &quot;App\Controller\Api\Data&quot;: argument &quot;$id&quot; of method &quot;__construct()&quot; is type-hinted &quot;string&quot;, you should configure its value explicitly."/>
     </service>
@@ -254,8 +262,15 @@
         <argument type="service" id=".service_locator.TJNRSaV.App\Controller\Api\Posts\UpdatePostController"/>
       </call>
     </service>
+    <service id="App\Dtos\CreateCategoryDto" class="App\Dtos\CreateCategoryDto" autowire="true" autoconfigure="true">
+      <tag name="container.error" message="Cannot autowire service &quot;App\Dtos\CreateCategoryDto&quot;: argument &quot;$name&quot; of method &quot;__construct()&quot; is type-hinted &quot;string&quot;, you should configure its value explicitly."/>
+    </service>
     <service id="App\Dtos\CreatePostDto" class="App\Dtos\CreatePostDto" autowire="true" autoconfigure="true">
       <tag name="container.error" message="Cannot autowire service &quot;App\Dtos\CreatePostDto&quot;: argument &quot;$title&quot; of method &quot;__construct()&quot; is type-hinted &quot;string&quot;, you should configure its value explicitly."/>
+    </service>
+    <service id="App\Entity\Category" class="App\Entity\Category" autowire="true" autoconfigure="true">
+      <tag name="container.excluded" source="because it's a Doctrine entity"/>
+      <tag name="container.excluded" source="with #[Doctrine\ORM\Mapping\Entity] attribute"/>
     </service>
     <service id="App\Entity\Post" class="App\Entity\Post" autowire="true" autoconfigure="true">
       <tag name="container.excluded" source="because it's a Doctrine entity"/>
@@ -264,9 +279,16 @@
     <service id="App\EventSubscriber\ErrorApiExceptionSubscriber" class="App\EventSubscriber\ErrorApiExceptionSubscriber" autowire="true" autoconfigure="true">
       <tag name="kernel.event_subscriber"/>
     </service>
+    <service id="App\Repository\CategoryRepository" class="App\Repository\CategoryRepository" autowire="true" autoconfigure="true">
+      <tag name="doctrine.repository_service"/>
+      <argument type="service" id="doctrine"/>
+    </service>
     <service id="App\Repository\PostRepository" class="App\Repository\PostRepository" autowire="true" autoconfigure="true">
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
+    </service>
+    <service id="App\Services\CategoryService" class="App\Services\CategoryService" autowire="true" autoconfigure="true">
+      <argument type="service" id="App\Repository\CategoryRepository"/>
     </service>
     <service id="App\Services\PostService" class="App\Services\PostService" autowire="true" autoconfigure="true">
       <argument type="service" id="App\Repository\PostRepository"/>
@@ -451,7 +473,7 @@
     </service>
     <service id="argument_resolver.service" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver" priority="-50">controller.argument_value_resolver</tag>
-      <argument type="service" id=".service_locator.fhxZZfS"/>
+      <argument type="service" id=".service_locator.yWD2qsk"/>
     </service>
     <service id="argument_resolver.default" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver" priority="-100">controller.argument_value_resolver</tag>
@@ -1659,7 +1681,7 @@
     </service>
     <service id="argument_resolver.not_tagged_controller" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\NotTaggedControllerValueResolver">
       <tag name="controller.argument_value_resolver" priority="-200"/>
-      <argument type="service" id=".service_locator.fhxZZfS"/>
+      <argument type="service" id=".service_locator.yWD2qsk"/>
     </service>
     <service id="debug.console.argument_resolver" class="Symfony\Component\Console\ArgumentResolver\TraceableArgumentResolver">
       <tag name="container.decorator" id="console.argument_resolver" inner="debug.console.argument_resolver.inner"/>
@@ -1730,6 +1752,7 @@
     <service id="routing.loader.attribute.services" class="Symfony\Component\Routing\Loader\AttributeServicesLoader">
       <tag name="routing.loader" priority="-10"/>
       <argument type="collection">
+        <argument>App\Controller\Api\Categories\CreateCategoryController</argument>
         <argument>App\Controller\Api\HomeController</argument>
         <argument>App\Controller\Api\Posts\CreatePostController</argument>
         <argument>App\Controller\Api\Posts\DeletePostController</argument>
@@ -2676,6 +2699,7 @@
       <argument type="collection">
         <argument>service_container</argument>
         <argument>kernel</argument>
+        <argument>App\Controller\Api\Categories\CreateCategoryController</argument>
         <argument>App\Controller\Api\Data</argument>
         <argument>App\Controller\Api\HomeController</argument>
         <argument>App\Controller\Api\Posts\CreatePostController</argument>
@@ -2683,10 +2707,14 @@
         <argument>App\Controller\Api\Posts\ListPostController</argument>
         <argument>App\Controller\Api\Posts\ShowPostController</argument>
         <argument>App\Controller\Api\Posts\UpdatePostController</argument>
+        <argument>App\Dtos\CreateCategoryDto</argument>
         <argument>App\Dtos\CreatePostDto</argument>
+        <argument>App\Entity\Category</argument>
         <argument>App\Entity\Post</argument>
         <argument>App\EventSubscriber\ErrorApiExceptionSubscriber</argument>
+        <argument>App\Repository\CategoryRepository</argument>
         <argument>App\Repository\PostRepository</argument>
+        <argument>App\Services\CategoryService</argument>
         <argument>App\Services\PostService</argument>
         <argument>parameter_bag</argument>
         <argument>event_dispatcher</argument>
@@ -3147,6 +3175,10 @@
         <argument>nelmio_cors.options_resolver</argument>
         <argument>nelmio_cors.options_provider.config</argument>
         <argument>nelmio_cors.cacheable_response_vary_listener</argument>
+        <argument>.instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\Api\Categories\CreateCategoryController</argument>
+        <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\Api\Categories\CreateCategoryController</argument>
+        <argument>.instanceof.App\Controller\Api\Categories\CreateCategoryController.0.App\Controller\Api\Categories\CreateCategoryController</argument>
+        <argument>.abstract.instanceof.App\Controller\Api\Categories\CreateCategoryController</argument>
         <argument>.instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\Api\HomeController</argument>
         <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\Api\HomeController</argument>
         <argument>.instanceof.App\Controller\Api\HomeController.0.App\Controller\Api\HomeController</argument>
@@ -3171,10 +3203,14 @@
         <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\Api\Posts\UpdatePostController</argument>
         <argument>.instanceof.App\Controller\Api\Posts\UpdatePostController.0.App\Controller\Api\Posts\UpdatePostController</argument>
         <argument>.abstract.instanceof.App\Controller\Api\Posts\UpdatePostController</argument>
+        <argument>.instanceof.App\Entity\Category.0.App\Entity\Category</argument>
+        <argument>.abstract.instanceof.App\Entity\Category</argument>
         <argument>.instanceof.App\Entity\Post.0.App\Entity\Post</argument>
         <argument>.abstract.instanceof.App\Entity\Post</argument>
         <argument>.instanceof.Symfony\Component\EventDispatcher\EventSubscriberInterface.0.App\EventSubscriber\ErrorApiExceptionSubscriber</argument>
         <argument>.abstract.instanceof.App\EventSubscriber\ErrorApiExceptionSubscriber</argument>
+        <argument>.instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\CategoryRepository</argument>
+        <argument>.abstract.instanceof.App\Repository\CategoryRepository</argument>
         <argument>.instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\PostRepository</argument>
         <argument>.abstract.instanceof.App\Repository\PostRepository</argument>
         <argument>.service_locator.ryAvHi4</argument>
@@ -3220,6 +3256,8 @@
         <argument>.service_locator.1vYpZ1B</argument>
         <argument>.service_locator.1vYpZ1B.kernel::registerContainerConfiguration()</argument>
         <argument>.service_locator.1vYpZ1B.kernel::loadRoutes()</argument>
+        <argument>.service_locator.Xrdywww</argument>
+        <argument>.service_locator.Xrdywww.App\Controller\Api\Categories\CreateCategoryController::__invoke()</argument>
         <argument>.service_locator.6EVqVER</argument>
         <argument>.service_locator.6EVqVER.App\Controller\Api\Posts\CreatePostController::__invoke()</argument>
         <argument>.service_locator.f22fasr</argument>
@@ -3228,7 +3266,7 @@
         <argument>.service_locator.f22fasr.App\Controller\Api\Posts\ShowPostController::__invoke()</argument>
         <argument>.service_locator.vTDRgEC</argument>
         <argument>.service_locator.vTDRgEC.App\Controller\Api\Posts\UpdatePostController::__invoke()</argument>
-        <argument>.service_locator.fhxZZfS</argument>
+        <argument>.service_locator.yWD2qsk</argument>
         <argument>.service_locator.UoCFijZ</argument>
         <argument>.service_locator.nqEKT7G</argument>
         <argument>.debug.value_resolver.argument_resolver.request</argument>
@@ -3732,6 +3770,9 @@
           <argument>kernel</argument>
           <argument>App\Kernel</argument>
         </argument>
+        <argument key="CreateCategoryController" type="collection">
+          <argument>App\Controller\Api\Categories\CreateCategoryController</argument>
+        </argument>
         <argument key="Data" type="collection">
           <argument>App\Controller\Api\Data</argument>
         </argument>
@@ -3753,8 +3794,14 @@
         <argument key="UpdatePostController" type="collection">
           <argument>App\Controller\Api\Posts\UpdatePostController</argument>
         </argument>
+        <argument key="CreateCategoryDto" type="collection">
+          <argument>App\Dtos\CreateCategoryDto</argument>
+        </argument>
         <argument key="CreatePostDto" type="collection">
           <argument>App\Dtos\CreatePostDto</argument>
+        </argument>
+        <argument key="Category" type="collection">
+          <argument>App\Entity\Category</argument>
         </argument>
         <argument key="Post" type="collection">
           <argument>App\Entity\Post</argument>
@@ -3762,8 +3809,14 @@
         <argument key="ErrorApiExceptionSubscriber" type="collection">
           <argument>App\EventSubscriber\ErrorApiExceptionSubscriber</argument>
         </argument>
+        <argument key="CategoryRepository" type="collection">
+          <argument>App\Repository\CategoryRepository</argument>
+        </argument>
         <argument key="PostRepository" type="collection">
           <argument>App\Repository\PostRepository</argument>
+        </argument>
+        <argument key="CategoryService" type="collection">
+          <argument>App\Services\CategoryService</argument>
         </argument>
         <argument key="PostService" type="collection">
           <argument>App\Services\PostService</argument>
@@ -5536,7 +5589,7 @@
     <service id="doctrine.orm.configuration" class="Doctrine\ORM\Configuration" abstract="true"/>
     <service id="doctrine.orm.entity_manager.abstract" class="Doctrine\ORM\EntityManager" lazy="true" abstract="true"/>
     <service id="doctrine.orm.container_repository_factory" class="Doctrine\Bundle\DoctrineBundle\Repository\ContainerRepositoryFactory">
-      <argument type="service" id=".service_locator.A_GW8bR"/>
+      <argument type="service" id=".service_locator.w7kSP2N"/>
     </service>
     <service id="doctrine.orm.manager_configurator.abstract" class="Doctrine\Bundle\DoctrineBundle\ManagerConfigurator" abstract="true">
       <argument type="collection"/>
@@ -6053,6 +6106,10 @@
       <tag name="kernel.event_listener" event="kernel.response" method="onResponse" priority="-15"/>
       <tag name="container.hot_path"/>
     </service>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\Api\Categories\CreateCategoryController" class="App\Controller\Api\Categories\CreateCategoryController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\Api\Categories\CreateCategoryController" class="App\Controller\Api\Categories\CreateCategoryController" autowire="true" abstract="true"/>
+    <service id=".instanceof.App\Controller\Api\Categories\CreateCategoryController.0.App\Controller\Api\Categories\CreateCategoryController" class="App\Controller\Api\Categories\CreateCategoryController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\Api\Categories\CreateCategoryController" class="App\Controller\Api\Categories\CreateCategoryController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\Api\HomeController" class="App\Controller\Api\HomeController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\Api\HomeController" class="App\Controller\Api\HomeController" autowire="true" abstract="true"/>
     <service id=".instanceof.App\Controller\Api\HomeController.0.App\Controller\Api\HomeController" class="App\Controller\Api\HomeController" autowire="true" abstract="true"/>
@@ -6077,10 +6134,14 @@
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\Api\Posts\UpdatePostController" class="App\Controller\Api\Posts\UpdatePostController" autowire="true" abstract="true"/>
     <service id=".instanceof.App\Controller\Api\Posts\UpdatePostController.0.App\Controller\Api\Posts\UpdatePostController" class="App\Controller\Api\Posts\UpdatePostController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\Api\Posts\UpdatePostController" class="App\Controller\Api\Posts\UpdatePostController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.App\Entity\Category.0.App\Entity\Category" class="App\Entity\Category" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Entity\Category" class="App\Entity\Category" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.App\Entity\Post.0.App\Entity\Post" class="App\Entity\Post" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Entity\Post" class="App\Entity\Post" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\EventDispatcher\EventSubscriberInterface.0.App\EventSubscriber\ErrorApiExceptionSubscriber" class="App\EventSubscriber\ErrorApiExceptionSubscriber" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\EventSubscriber\ErrorApiExceptionSubscriber" class="App\EventSubscriber\ErrorApiExceptionSubscriber" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\CategoryRepository" class="App\Repository\CategoryRepository" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Repository\CategoryRepository" class="App\Repository\CategoryRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\PostRepository" class="App\Repository\PostRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\PostRepository" class="App\Repository\PostRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".service_locator.ryAvHi4" class="Symfony\Component\DependencyInjection\ServiceLocator">
@@ -6549,6 +6610,19 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.1vYpZ1B" method="withContext"/>
     </service>
+    <service id=".service_locator.Xrdywww" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="data" type="service_closure" id="App\Dtos\CreateCategoryDto"/>
+        <argument key="categoryService" type="service_closure" id="App\Services\CategoryService"/>
+      </argument>
+    </service>
+    <service id=".service_locator.Xrdywww.App\Controller\Api\Categories\CreateCategoryController::__invoke()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\Api\Categories\CreateCategoryController::__invoke()"/>
+      <argument>App\Controller\Api\Categories\CreateCategoryController::__invoke()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.Xrdywww" method="withContext"/>
+    </service>
     <service id=".service_locator.6EVqVER" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -6599,13 +6673,14 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.vTDRgEC" method="withContext"/>
     </service>
-    <service id=".service_locator.fhxZZfS" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.yWD2qsk" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
         <argument key="App\Kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
         <argument key="kernel::loadRoutes" type="service_closure" id=".service_locator.1vYpZ1B.kernel::loadRoutes()"/>
         <argument key="App\Kernel::loadRoutes" type="service_closure" id=".service_locator.1vYpZ1B.kernel::loadRoutes()"/>
+        <argument key="App\Controller\Api\Categories\CreateCategoryController::__invoke" type="service_closure" id=".service_locator.Xrdywww.App\Controller\Api\Categories\CreateCategoryController::__invoke()"/>
         <argument key="App\Controller\Api\Posts\CreatePostController::__invoke" type="service_closure" id=".service_locator.6EVqVER.App\Controller\Api\Posts\CreatePostController::__invoke()"/>
         <argument key="App\Controller\Api\Posts\DeletePostController::__invoke" type="service_closure" id=".service_locator.f22fasr.App\Controller\Api\Posts\DeletePostController::__invoke()"/>
         <argument key="App\Controller\Api\Posts\ListPostController::__invoke" type="service_closure" id=".service_locator.f22fasr.App\Controller\Api\Posts\ListPostController::__invoke()"/>
@@ -6613,6 +6688,8 @@
         <argument key="App\Controller\Api\Posts\UpdatePostController::__invoke" type="service_closure" id=".service_locator.vTDRgEC.App\Controller\Api\Posts\UpdatePostController::__invoke()"/>
         <argument key="kernel:registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
         <argument key="kernel:loadRoutes" type="service_closure" id=".service_locator.1vYpZ1B.kernel::loadRoutes()"/>
+        <argument key="App\Controller\Api\Categories\CreateCategoryController:__invoke" type="service_closure" id=".service_locator.Xrdywww.App\Controller\Api\Categories\CreateCategoryController::__invoke()"/>
+        <argument key="App\Controller\Api\Categories\CreateCategoryController" type="service_closure" id=".service_locator.Xrdywww.App\Controller\Api\Categories\CreateCategoryController::__invoke()"/>
         <argument key="App\Controller\Api\Posts\CreatePostController:__invoke" type="service_closure" id=".service_locator.6EVqVER.App\Controller\Api\Posts\CreatePostController::__invoke()"/>
         <argument key="App\Controller\Api\Posts\CreatePostController" type="service_closure" id=".service_locator.6EVqVER.App\Controller\Api\Posts\CreatePostController::__invoke()"/>
         <argument key="App\Controller\Api\Posts\DeletePostController:__invoke" type="service_closure" id=".service_locator.f22fasr.App\Controller\Api\Posts\DeletePostController::__invoke()"/>
@@ -6715,9 +6792,10 @@
         <argument key="doctrine.orm.default_listeners.attach_entity_listeners" type="service_closure" id="doctrine.orm.default_listeners.attach_entity_listeners"/>
       </argument>
     </service>
-    <service id=".service_locator.A_GW8bR" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.w7kSP2N" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
+        <argument key="App\Repository\CategoryRepository" type="service_closure" id="App\Repository\CategoryRepository"/>
         <argument key="App\Repository\PostRepository" type="service_closure" id="App\Repository\PostRepository"/>
       </argument>
     </service>
@@ -6776,6 +6854,12 @@
         <argument key="serializer" type="service_closure" id="serializer" on-invalid="ignore"/>
         <argument key="parameter_bag" type="service_closure" id="parameter_bag" on-invalid="ignore"/>
       </argument>
+    </service>
+    <service id=".service_locator.TJNRSaV.App\Controller\Api\Categories\CreateCategoryController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\Api\Categories\CreateCategoryController"/>
+      <argument>App\Controller\Api\Categories\CreateCategoryController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.TJNRSaV" method="withContext"/>
     </service>
     <service id=".service_locator.TJNRSaV.App\Controller\Api\HomeController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\Api\HomeController"/>
@@ -6937,6 +7021,7 @@
       <call method="allowControllers">
         <argument type="collection">
           <argument>App\Kernel</argument>
+          <argument>App\Controller\Api\Categories\CreateCategoryController</argument>
           <argument>App\Controller\Api\HomeController</argument>
           <argument>App\Controller\Api\Posts\CreatePostController</argument>
           <argument>App\Controller\Api\Posts\DeletePostController</argument>
@@ -7761,7 +7846,7 @@
     <service id="doctrine.orm.default_entity_manager.event_manager" alias="doctrine.dbal.default_connection.event_manager"/>
     <service id="doctrine.migrations.metadata_storage" alias="doctrine.migrations.storage.table_storage"/>
     <service id="container.env_var_processors_locator" alias=".service_locator.ryAvHi4" public="true"/>
-    <service id="argument_resolver.controller_locator" alias=".service_locator.fhxZZfS"/>
+    <service id="argument_resolver.controller_locator" alias=".service_locator.yWD2qsk"/>
     <service id="doctrine.id_generator_locator" alias=".service_locator.W55Po6X"/>
     <service id="Psr\Log\LoggerInterface" alias="logger"/>
     <service id="event_dispatcher" alias="debug.event_dispatcher" public="true"/>
@@ -7770,6 +7855,7 @@
     <service id="console.argument_resolver" alias="debug.console.argument_resolver" public="true"/>
     <service id="doctrine.orm.default_metadata_driver" alias=".doctrine.orm.default_metadata_driver"/>
     <service id=".service_locator.c0wzfI4" alias=".service_locator.1vYpZ1B"/>
+    <service id=".service_locator.pvMWyne" alias=".service_locator.Xrdywww"/>
     <service id=".service_locator.eC47_ZO" alias=".service_locator.6EVqVER"/>
     <service id=".service_locator.aA3KcyJ" alias=".service_locator.f22fasr"/>
     <service id=".service_locator.xi1O.JM" alias=".service_locator.vTDRgEC"/>

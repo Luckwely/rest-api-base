@@ -3,6 +3,7 @@ import { useForm, type SubmitHandler } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { postSchema, type postSchemType } from "../../schema/post.schema"
 import { getAllPostApi } from "../../lib/services/posts/getAllPostApi"
+import { updatePostApi } from "../../lib/services/posts/updatePostApi"
 import type { Post } from "../../types/Post"
 
 type Props = {
@@ -12,8 +13,7 @@ type Props = {
     setIsOpenModal: Dispatch<SetStateAction<boolean>>
 }
 
-export default function PostUpdate({post, setPostList, setIsLoading, setIsOpenModal }: Props) {
-    const [serverError, setServerError] = useState<string | null>(null)
+export default function PostUpdate({ post, setPostList, setIsLoading, setIsOpenModal }: Props) {
     const {
         register,
         handleSubmit,
@@ -28,22 +28,8 @@ export default function PostUpdate({post, setPostList, setIsLoading, setIsOpenMo
     })
 
     const submit: SubmitHandler<postSchemType> = async (data) => {
-        setServerError(null)
         try {
-            const response = await fetch(`http://localhost:8000/api/posts/${post.id}`, {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify(data),
-            })
-
-            if (!response.ok) {
-                throw new Error("failed to post");
-            }
-
-            const savedPost = await response.json()
+            await updatePostApi(post.id, data)
             reset()
 
             setIsLoading(true);
@@ -51,16 +37,14 @@ export default function PostUpdate({post, setPostList, setIsLoading, setIsOpenMo
             setPostList(posts);
             setIsLoading(false);
             setIsOpenModal(false);
-            
+
         } catch (error) {
-            setServerError("Could not update post, try again")
             console.log(error);
         }
     }
     return (
         <div>
             <h2 className="text-3xl font-bold">Update Post</h2>
-            {serverError && <p className="text-red-500">{serverError}</p>}
 
             <form onSubmit={handleSubmit(submit)}>
                 <div>
