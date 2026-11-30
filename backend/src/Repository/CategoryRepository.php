@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\Category;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use Doctrine\DBAL\Exception\RetryableException;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -23,6 +24,20 @@ class CategoryRepository extends ServiceEntityRepository
         $category->setDescription($data->description);
 
         $this->getEntityManager()->persist($category);
+        $this->getEntityManager()->flush();
+    }
+
+    public function findLatest():array
+    {
+        return $this->createQueryBuilder('c')
+                    ->orderBy('c.createdAt', 'DESC')
+                    ->getQuery()
+                    ->getResult();
+    }
+
+    public function remove(Category $category):void
+    {
+        $this->getEntityManager()->remove($category);
         $this->getEntityManager()->flush();
     }
 
