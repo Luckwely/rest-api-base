@@ -22,17 +22,22 @@ return [
         0 => '{^(?'
                 .'|/_error/(\\d+)(?:\\.([^/]++))?(*:35)'
                 .'|/api/(?'
-                    .'|categories/([^/]++)(*:69)'
+                    .'|categories/([^/]++)(?'
+                        .'|(*:72)'
+                    .')'
                     .'|posts/([^/]++)(?'
-                        .'|(*:93)'
+                        .'|(*:97)'
                     .')'
                 .')'
             .')/?$}sDu',
     ],
     [ // $dynamicRoutes
         35 => [[['_route' => '_preview_error', '_controller' => 'error_controller::preview', '_format' => 'html'], ['code', '_format'], null, null, false, true, null]],
-        69 => [[['_route' => 'categories.remove', '_controller' => 'App\\Controller\\Api\\Categories\\RemoveCategoryController'], ['id'], ['DELETE' => 0], null, false, true, null]],
-        93 => [
+        72 => [
+            [['_route' => 'categories.remove', '_controller' => 'App\\Controller\\Api\\Categories\\RemoveCategoryController'], ['id'], ['DELETE' => 0], null, false, true, null],
+            [['_route' => 'category.update', '_controller' => 'App\\Controller\\Api\\Categories\\UpdateCategoryController'], ['id'], ['PUT' => 0], null, false, true, null],
+        ],
+        97 => [
             [['_route' => 'posts.delete', '_controller' => 'App\\Controller\\Api\\Posts\\DeletePostController'], ['id'], ['DELETE' => 0], null, false, true, null],
             [['_route' => 'posts.show', '_controller' => 'App\\Controller\\Api\\Posts\\ShowPostController'], ['id'], ['GET' => 0], null, false, true, null],
             [['_route' => 'posts.update', '_controller' => 'App\\Controller\\Api\\Posts\\UpdatePostController'], ['id'], ['PUT' => 0], null, false, true, null],

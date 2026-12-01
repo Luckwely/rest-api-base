@@ -2,7 +2,9 @@
 
 namespace App\Repository;
 
+use App\Dtos\CreateCategoryDto;
 use App\Entity\Category;
+use App\Entity\Post;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\DBAL\Exception\RetryableException;
 use Doctrine\Persistence\ManagerRegistry;
@@ -39,6 +41,15 @@ class CategoryRepository extends ServiceEntityRepository
     {
         $this->getEntityManager()->remove($category);
         $this->getEntityManager()->flush();
+    }
+
+    public function update(Category $category, CreateCategoryDto $data):Category
+    {
+        $category->setName($data->name);
+        $category->setDescription($data->description);
+
+        $this->getEntityManager()->flush();
+        return $category;
     }
 
 //    /**
