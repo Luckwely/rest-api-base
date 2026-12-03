@@ -39,4 +39,14 @@ final class CategoryService
         }
         return $this->categoryRepository->update($category, $data);
     }
+
+    public function finById(int $id): Category | null
+    {
+        if (!$id)
+        {
+           return throw new NotFoundHttpException("Category not found");
+        }
+
+        return $this->categoryRepository->findById($id);
+    }
 }

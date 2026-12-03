@@ -13,8 +13,12 @@ final class ListCategoryController extends AbstractController
     #[Route('', name: 'category.index', methods:['GET'])]
     public function __invoke(CategoryService $categoryService): JsonResponse
     {
-        return $this->json([
-            'posts' => $categoryService->findLatest()
-        ]);
+        $categories = $categoryService->findLatest();
+        return $this->json(
+            $categories,
+            context: [
+                'groups' => ['post:read']
+            ]
+        );
     }
 }

@@ -35,6 +35,7 @@ return [
         35 => [[['_route' => '_preview_error', '_controller' => 'error_controller::preview', '_format' => 'html'], ['code', '_format'], null, null, false, true, null]],
         72 => [
             [['_route' => 'categories.remove', '_controller' => 'App\\Controller\\Api\\Categories\\RemoveCategoryController'], ['id'], ['DELETE' => 0], null, false, true, null],
+            [['_route' => 'category.show', '_controller' => 'App\\Controller\\Api\\Categories\\ShowCategoryController'], ['id'], ['GET' => 0], null, false, true, null],
             [['_route' => 'category.update', '_controller' => 'App\\Controller\\Api\\Categories\\UpdateCategoryController'], ['id'], ['PUT' => 0], null, false, true, null],
         ],
         97 => [

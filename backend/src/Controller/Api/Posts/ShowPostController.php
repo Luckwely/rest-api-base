@@ -13,8 +13,12 @@ final class ShowPostController extends AbstractController
     #[Route('/{id}', name: 'posts.show', methods: ['GET'])]
     public function __invoke(int $id, PostService $postService)
     {
-        return $this->json([
-            'post' => $postService->findById($id)
-        ]);
+        $post = $postService->findById($id);
+        return $this->json(
+            $post,
+            context:[
+                'groups' => 'post:read'
+            ]
+        );
     }
 }

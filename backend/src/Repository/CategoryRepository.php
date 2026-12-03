@@ -52,6 +52,11 @@ class CategoryRepository extends ServiceEntityRepository
         return $category;
     }
 
+    public function findById(int $id): Category | null
+    {
+        return $this->getEntityManager()->find(Category::class, $id);
+    }
+
 //    /**
 //     * @return Category[] Returns an array of Category objects
 //     */

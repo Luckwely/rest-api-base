@@ -11,7 +11,10 @@ class CreatePostDto {
 
         #[Assert\NotBlank]
         #[Assert\Length(min: 8)]
-        public readonly string $description
+        public readonly string $description,
+
+        #[Assert\NotBlank]
+        public readonly int $category
     )
     {}
 }

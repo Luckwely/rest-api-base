@@ -227,6 +227,14 @@
         <argument type="service" id=".service_locator.TJNRSaV.App\Controller\Api\Categories\RemoveCategoryController"/>
       </call>
     </service>
+    <service id="App\Controller\Api\Categories\ShowCategoryController" class="App\Controller\Api\Categories\ShowCategoryController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="routing.controller"/>
+      <tag name="container.service_subscriber"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.TJNRSaV.App\Controller\Api\Categories\ShowCategoryController"/>
+      </call>
+    </service>
     <service id="App\Controller\Api\Categories\UpdateCategoryController" class="App\Controller\Api\Categories\UpdateCategoryController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="routing.controller"/>
@@ -497,7 +505,7 @@
     </service>
     <service id="argument_resolver.service" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver" priority="-50">controller.argument_value_resolver</tag>
-      <argument type="service" id=".service_locator.jrqrd0z"/>
+      <argument type="service" id=".service_locator.Ts.zf5x"/>
     </service>
     <service id="argument_resolver.default" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">
       <tag name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver" priority="-100">controller.argument_value_resolver</tag>
@@ -1705,7 +1713,7 @@
     </service>
     <service id="argument_resolver.not_tagged_controller" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\NotTaggedControllerValueResolver">
       <tag name="controller.argument_value_resolver" priority="-200"/>
-      <argument type="service" id=".service_locator.jrqrd0z"/>
+      <argument type="service" id=".service_locator.Ts.zf5x"/>
     </service>
     <service id="debug.console.argument_resolver" class="Symfony\Component\Console\ArgumentResolver\TraceableArgumentResolver">
       <tag name="container.decorator" id="console.argument_resolver" inner="debug.console.argument_resolver.inner"/>
@@ -1779,6 +1787,7 @@
         <argument>App\Controller\Api\Categories\CreateCategoryController</argument>
         <argument>App\Controller\Api\Categories\ListCategoryController</argument>
         <argument>App\Controller\Api\Categories\RemoveCategoryController</argument>
+        <argument>App\Controller\Api\Categories\ShowCategoryController</argument>
         <argument>App\Controller\Api\Categories\UpdateCategoryController</argument>
         <argument>App\Controller\Api\HomeController</argument>
         <argument>App\Controller\Api\Posts\CreatePostController</argument>
@@ -2729,6 +2738,7 @@
         <argument>App\Controller\Api\Categories\CreateCategoryController</argument>
         <argument>App\Controller\Api\Categories\ListCategoryController</argument>
         <argument>App\Controller\Api\Categories\RemoveCategoryController</argument>
+        <argument>App\Controller\Api\Categories\ShowCategoryController</argument>
         <argument>App\Controller\Api\Categories\UpdateCategoryController</argument>
         <argument>App\Controller\Api\Data</argument>
         <argument>App\Controller\Api\HomeController</argument>
@@ -3217,6 +3227,10 @@
         <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\Api\Categories\RemoveCategoryController</argument>
         <argument>.instanceof.App\Controller\Api\Categories\RemoveCategoryController.0.App\Controller\Api\Categories\RemoveCategoryController</argument>
         <argument>.abstract.instanceof.App\Controller\Api\Categories\RemoveCategoryController</argument>
+        <argument>.instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\Api\Categories\ShowCategoryController</argument>
+        <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\Api\Categories\ShowCategoryController</argument>
+        <argument>.instanceof.App\Controller\Api\Categories\ShowCategoryController.0.App\Controller\Api\Categories\ShowCategoryController</argument>
+        <argument>.abstract.instanceof.App\Controller\Api\Categories\ShowCategoryController</argument>
         <argument>.instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\Api\Categories\UpdateCategoryController</argument>
         <argument>.instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\Api\Categories\UpdateCategoryController</argument>
         <argument>.instanceof.App\Controller\Api\Categories\UpdateCategoryController.0.App\Controller\Api\Categories\UpdateCategoryController</argument>
@@ -3303,6 +3317,7 @@
         <argument>.service_locator.KPO3lvL</argument>
         <argument>.service_locator.KPO3lvL.App\Controller\Api\Categories\ListCategoryController::__invoke()</argument>
         <argument>.service_locator.KPO3lvL.App\Controller\Api\Categories\RemoveCategoryController::__invoke()</argument>
+        <argument>.service_locator.KPO3lvL.App\Controller\Api\Categories\ShowCategoryController::__invoke()</argument>
         <argument>.service_locator.JugcS3h</argument>
         <argument>.service_locator.JugcS3h.App\Controller\Api\Categories\UpdateCategoryController::__invoke()</argument>
         <argument>.service_locator.6EVqVER</argument>
@@ -3313,7 +3328,7 @@
         <argument>.service_locator.f22fasr.App\Controller\Api\Posts\ShowPostController::__invoke()</argument>
         <argument>.service_locator.vTDRgEC</argument>
         <argument>.service_locator.vTDRgEC.App\Controller\Api\Posts\UpdatePostController::__invoke()</argument>
-        <argument>.service_locator.jrqrd0z</argument>
+        <argument>.service_locator.Ts.zf5x</argument>
         <argument>.service_locator.UoCFijZ</argument>
         <argument>.service_locator.nqEKT7G</argument>
         <argument>.debug.value_resolver.argument_resolver.request</argument>
@@ -3825,6 +3840,9 @@
         </argument>
         <argument key="RemoveCategoryController" type="collection">
           <argument>App\Controller\Api\Categories\RemoveCategoryController</argument>
+        </argument>
+        <argument key="ShowCategoryController" type="collection">
+          <argument>App\Controller\Api\Categories\ShowCategoryController</argument>
         </argument>
         <argument key="UpdateCategoryController" type="collection">
           <argument>App\Controller\Api\Categories\UpdateCategoryController</argument>
@@ -6174,6 +6192,10 @@
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\Api\Categories\RemoveCategoryController" class="App\Controller\Api\Categories\RemoveCategoryController" autowire="true" abstract="true"/>
     <service id=".instanceof.App\Controller\Api\Categories\RemoveCategoryController.0.App\Controller\Api\Categories\RemoveCategoryController" class="App\Controller\Api\Categories\RemoveCategoryController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\Api\Categories\RemoveCategoryController" class="App\Controller\Api\Categories\RemoveCategoryController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\Api\Categories\ShowCategoryController" class="App\Controller\Api\Categories\ShowCategoryController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\Api\Categories\ShowCategoryController" class="App\Controller\Api\Categories\ShowCategoryController" autowire="true" abstract="true"/>
+    <service id=".instanceof.App\Controller\Api\Categories\ShowCategoryController.0.App\Controller\Api\Categories\ShowCategoryController" class="App\Controller\Api\Categories\ShowCategoryController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\Api\Categories\ShowCategoryController" class="App\Controller\Api\Categories\ShowCategoryController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\Api\Categories\UpdateCategoryController" class="App\Controller\Api\Categories\UpdateCategoryController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\Api\Categories\UpdateCategoryController" class="App\Controller\Api\Categories\UpdateCategoryController" autowire="true" abstract="true"/>
     <service id=".instanceof.App\Controller\Api\Categories\UpdateCategoryController.0.App\Controller\Api\Categories\UpdateCategoryController" class="App\Controller\Api\Categories\UpdateCategoryController" autowire="true" abstract="true"/>
@@ -6709,6 +6731,12 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.KPO3lvL" method="withContext"/>
     </service>
+    <service id=".service_locator.KPO3lvL.App\Controller\Api\Categories\ShowCategoryController::__invoke()" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\Api\Categories\ShowCategoryController::__invoke()"/>
+      <argument>App\Controller\Api\Categories\ShowCategoryController::__invoke()</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.KPO3lvL" method="withContext"/>
+    </service>
     <service id=".service_locator.JugcS3h" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -6772,7 +6800,7 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.vTDRgEC" method="withContext"/>
     </service>
-    <service id=".service_locator.jrqrd0z" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.Ts.zf5x" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.1vYpZ1B.kernel::registerContainerConfiguration()"/>
@@ -6782,6 +6810,7 @@
         <argument key="App\Controller\Api\Categories\CreateCategoryController::__invoke" type="service_closure" id=".service_locator.Xrdywww.App\Controller\Api\Categories\CreateCategoryController::__invoke()"/>
         <argument key="App\Controller\Api\Categories\ListCategoryController::__invoke" type="service_closure" id=".service_locator.KPO3lvL.App\Controller\Api\Categories\ListCategoryController::__invoke()"/>
         <argument key="App\Controller\Api\Categories\RemoveCategoryController::__invoke" type="service_closure" id=".service_locator.KPO3lvL.App\Controller\Api\Categories\RemoveCategoryController::__invoke()"/>
+        <argument key="App\Controller\Api\Categories\ShowCategoryController::__invoke" type="service_closure" id=".service_locator.KPO3lvL.App\Controller\Api\Categories\ShowCategoryController::__invoke()"/>
         <argument key="App\Controller\Api\Categories\UpdateCategoryController::__invoke" type="service_closure" id=".service_locator.JugcS3h.App\Controller\Api\Categories\UpdateCategoryController::__invoke()"/>
         <argument key="App\Controller\Api\Posts\CreatePostController::__invoke" type="service_closure" id=".service_locator.6EVqVER.App\Controller\Api\Posts\CreatePostController::__invoke()"/>
         <argument key="App\Controller\Api\Posts\DeletePostController::__invoke" type="service_closure" id=".service_locator.f22fasr.App\Controller\Api\Posts\DeletePostController::__invoke()"/>
@@ -6796,6 +6825,8 @@
         <argument key="App\Controller\Api\Categories\ListCategoryController" type="service_closure" id=".service_locator.KPO3lvL.App\Controller\Api\Categories\ListCategoryController::__invoke()"/>
         <argument key="App\Controller\Api\Categories\RemoveCategoryController:__invoke" type="service_closure" id=".service_locator.KPO3lvL.App\Controller\Api\Categories\RemoveCategoryController::__invoke()"/>
         <argument key="App\Controller\Api\Categories\RemoveCategoryController" type="service_closure" id=".service_locator.KPO3lvL.App\Controller\Api\Categories\RemoveCategoryController::__invoke()"/>
+        <argument key="App\Controller\Api\Categories\ShowCategoryController:__invoke" type="service_closure" id=".service_locator.KPO3lvL.App\Controller\Api\Categories\ShowCategoryController::__invoke()"/>
+        <argument key="App\Controller\Api\Categories\ShowCategoryController" type="service_closure" id=".service_locator.KPO3lvL.App\Controller\Api\Categories\ShowCategoryController::__invoke()"/>
         <argument key="App\Controller\Api\Categories\UpdateCategoryController:__invoke" type="service_closure" id=".service_locator.JugcS3h.App\Controller\Api\Categories\UpdateCategoryController::__invoke()"/>
         <argument key="App\Controller\Api\Categories\UpdateCategoryController" type="service_closure" id=".service_locator.JugcS3h.App\Controller\Api\Categories\UpdateCategoryController::__invoke()"/>
         <argument key="App\Controller\Api\Posts\CreatePostController:__invoke" type="service_closure" id=".service_locator.6EVqVER.App\Controller\Api\Posts\CreatePostController::__invoke()"/>
@@ -6981,6 +7012,12 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.TJNRSaV" method="withContext"/>
     </service>
+    <service id=".service_locator.TJNRSaV.App\Controller\Api\Categories\ShowCategoryController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\Api\Categories\ShowCategoryController"/>
+      <argument>App\Controller\Api\Categories\ShowCategoryController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.TJNRSaV" method="withContext"/>
+    </service>
     <service id=".service_locator.TJNRSaV.App\Controller\Api\Categories\UpdateCategoryController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\Api\Categories\UpdateCategoryController"/>
       <argument>App\Controller\Api\Categories\UpdateCategoryController</argument>
@@ -7150,6 +7187,7 @@
           <argument>App\Controller\Api\Categories\CreateCategoryController</argument>
           <argument>App\Controller\Api\Categories\ListCategoryController</argument>
           <argument>App\Controller\Api\Categories\RemoveCategoryController</argument>
+          <argument>App\Controller\Api\Categories\ShowCategoryController</argument>
           <argument>App\Controller\Api\Categories\UpdateCategoryController</argument>
           <argument>App\Controller\Api\HomeController</argument>
           <argument>App\Controller\Api\Posts\CreatePostController</argument>
@@ -7975,7 +8013,7 @@
     <service id="doctrine.orm.default_entity_manager.event_manager" alias="doctrine.dbal.default_connection.event_manager"/>
     <service id="doctrine.migrations.metadata_storage" alias="doctrine.migrations.storage.table_storage"/>
     <service id="container.env_var_processors_locator" alias=".service_locator.ryAvHi4" public="true"/>
-    <service id="argument_resolver.controller_locator" alias=".service_locator.jrqrd0z"/>
+    <service id="argument_resolver.controller_locator" alias=".service_locator.Ts.zf5x"/>
     <service id="doctrine.id_generator_locator" alias=".service_locator.W55Po6X"/>
     <service id="Psr\Log\LoggerInterface" alias="logger"/>
     <service id="event_dispatcher" alias="debug.event_dispatcher" public="true"/>

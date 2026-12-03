@@ -13,8 +13,12 @@ final class ListPostController extends AbstractController
     #[Route('', name: 'posts.index', methods: ['GET'])]
     public function __invoke(PostService $postService)
     {
-        return $this->json([
-            'posts' => $postService->findlatest()
-        ]);
+        $posts = $postService->findlatest();
+        return $this->json( 
+            $posts,
+            context: [
+                'groups' => ['post:read']
+            ]
+        );
     }
 }

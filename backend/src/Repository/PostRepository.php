@@ -3,9 +3,11 @@
 namespace App\Repository;
 
 use App\Dtos\CreatePostDto;
+use App\Entity\Category;
 use App\Entity\Post;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * @extends ServiceEntityRepository<Post>
@@ -23,6 +25,13 @@ class PostRepository extends ServiceEntityRepository
 
         $post->setTitle($data->title);
         $post->setDescription($data->description);
+        $category = $this->getEntityManager()->find(Category::class, $data->category);
+
+        if (!$category){
+            throw new NotFoundHttpException('Category not found');
+        }
+
+        $post->setCategory($category);
 
         $this->getEntityManager()->persist($post);
         $this->getEntityManager()->flush();
@@ -46,6 +55,14 @@ class PostRepository extends ServiceEntityRepository
     {
         $post->setTitle($data->title);
         $post->setDescription($data->description);
+        $category = $this->getEntityManager()->find(Category::class, $data->category);
+
+        if (!$category)
+        {
+            throw new NotFoundHttpException("category not found");
+        }    
+
+        $post->setCategory($category);
 
         $this->getEntityManager()->flush();
 
